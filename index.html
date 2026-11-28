@@ -916,8 +916,13 @@ body[data-v="8"] .projflow.open,body[data-v="9"] .projflow.open,body[data-v="10"
 body:not([data-v="9"]) .fig9b{display:none}
 .fig9{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;pointer-events:none;visibility:hidden}
 body:not([data-v="9"]) .fig9{display:none}
-.g9{position:absolute;z-index:1;filter:invert(1);opacity:.9;pointer-events:none;will-change:transform}
+.g9{position:absolute;z-index:1;filter:invert(1);opacity:.9;pointer-events:none;will-change:transform;contain:layout style}
 .v9hero .statement{position:relative;z-index:2}
+/* Mobile: hide half glyphs for performance */
+@media(max-width:768px){
+  .g9:nth-child(2n){display:none!important}
+  .stage9{contain:layout style paint}
+}
 @media (max-width:640px){.g9{width:11vw!important}}
 @media (max-width:640px){.v8hero .statement,.v9hero .statement,.v10hero .statement{font-size:13vw;max-width:none}}
 /* v9 vs v10: bare statement vs traditional centered V4-style hero with projects below */
@@ -2187,18 +2192,22 @@ buildStatement(document.getElementById('statement-line-4'));
   }
   function onScroll9(){
     tick9=false;
-    if(document.body.dataset.v!=='9' || reset9 || resetting9){ return; }
+    if(document.body.dataset.v!=='9' || resetting9){ return; }
     var y=window.scrollY||0, vh=window.innerHeight||800;
-    /* 11:40 debug: the old reset fired ~0.4 viewport into the scroll, while the stage was still on screen,
-       so the full headline popped back in view. Now the scrub runs live (both directions) and the hero only
-       resets once it is completely off screen; after that it just sits assembled. */
-    if(hero9.getBoundingClientRect().bottom<=-vh*0.6){
-      reset9=true;
-      objs9.forEach(function(b){ b.el.style.transition=''; b.el.style.transform=''; b.el.style.opacity=''; });
+    var rect9=hero9.getBoundingClientRect();
+    /* Reset when hero is off screen below; re-enable when scrolling back up */
+    if(rect9.bottom<=-vh*0.6){
+      if(!reset9){
+        reset9=true;
+        objs9.forEach(function(b){ b.el.style.transition=''; b.el.style.transform=''; b.el.style.opacity=''; });
+      }
       return;
     }
+    /* Re-enable animation when hero comes back into view */
+    if(reset9 && rect9.top<vh){ reset9=false; }
+    if(reset9){ return; }
     if(!measured9 && !measure9()){ return; }
-    var rawS=Math.max(0,-hero9.getBoundingClientRect().top);
+    var rawS=Math.max(0,-rect9.top);
     var p= clamp01(rawS/(vh*0.85));
     place9(p,rawS);
   }
@@ -2207,6 +2216,8 @@ buildStatement(document.getElementById('statement-line-4'));
     tick9=true;
     requestAnimationFrame(onScroll9);
   },{passive:true});
+  /* Eager measurement on load to prevent scroll jam */
+  requestAnimationFrame(function(){ setTimeout(function(){ if(document.body.dataset.v==='9'){ measure9(); } },100); });
   window.__v9={
     shotSync:function(steps){
       if(!measured9){ measure9(); }
