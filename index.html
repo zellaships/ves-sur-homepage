@@ -1540,6 +1540,9 @@ body[data-bg="f6"] :is(.vswitch,.vopts) button.on{background:var(--ink2)!importa
 body[data-bg="f6"] .statement{color:var(--h1)!important}
 body[data-bg="f6"] :is(h2,h3,h4,.work-head *):not(.statement){color:var(--h2)!important}
 body[data-bg="f6"] :is(p,.sub,.scrollcue,.prow span,.split p){color:var(--bd)!important}
+body[data-bg="f5"] .foot-row .opill,body[data-bg="f6"] .foot-row .opill{border-color:var(--ink2)!important;color:var(--ink2)!important}
+body[data-bg="f5"] .foot-row .opill:hover,body[data-bg="f6"] .foot-row .opill:hover{background:var(--ink2)!important;color:var(--pg)!important}
+body[data-bg="f5"] .foot-glyph,body[data-bg="f6"] .foot-glyph{filter:none!important}
 body[data-bg="f7"]{--pg:#57a2f3;--ink2:#ffffff;--h1:#ffffff;--h2:#022489;--bd:#cff8f3;--mg:#ffffff;background:#57a2f3}
 body[data-bg="f7"] :is(.work,.v4grid,.contact,.foot,.deliv-zone,.voices,.v8hero,.v9hero,.v10hero,.landing-stick,.panel-foot){background:var(--pg)!important;border-color:transparent!important;color:var(--bd)}
 body[data-bg="f7"] :is(.wordmark,.topnav,.topnav *,.hdrnav,.hdrnav *,.vswitch,.vswitch button,.vopts,.vopts button,.vlabel){mix-blend-mode:normal!important;color:var(--ink2)!important;border-color:var(--ink2)!important;text-shadow:none!important}
@@ -1623,8 +1626,8 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
 /* Marquee email follows the selected colour's best ink */
 .marquee-inner{color:var(--ink2,var(--paper))!important}
 .about-ital{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400}
-.about-media.has-img,body[data-v] .about-media.has-img{border:0!important;background:none!important;overflow:hidden;display:block}
-.about-portrait{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px;filter:none!important}
+.about-media.has-img,body[data-v] .about-media.has-img{border:0!important;background:none!important;overflow:hidden;display:block;aspect-ratio:auto!important;justify-content:flex-start!important}
+.about-portrait{display:block;width:100%;height:auto;object-fit:cover;border-radius:18px;filter:none!important}
 .about-text p{font-size:clamp(18px,2.1vw,28px);line-height:1.6;color:rgba(255,255,255,.8);max-width:none}
 .about-text p+p{margin-top:1em}
 .about-text .about-lead{font-size:clamp(20px,2.2vw,30px);line-height:1.55;color:rgba(255,255,255,.9);margin-bottom:1.2em;max-width:none}
