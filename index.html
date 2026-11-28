@@ -151,7 +151,7 @@ body[data-lk] #aboutHead{text-transform:lowercase}
 .card:nth-child(odd){margin-top:7vh}
 .card:nth-child(3n){margin-top:3vh}
 .card .frame{border-radius:14px;overflow:hidden;transition:filter .45s;border:1px solid #262625;aspect-ratio:4/5;position:relative}
-.card .frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out}
+.card .frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-in-out;filter:none!important}
 .card .frame img.active{opacity:1}
 .card:hover .frame,.card.lit .frame{filter:brightness(1.05)}
 .deck.has-lit .card:not(.lit){opacity:.3}
@@ -1165,7 +1165,7 @@ body:not([data-v="9"]) .fig9{display:none}
 .foot-invite{font-size:12px;letter-spacing:.18em;text-transform:uppercase;line-height:1.9;color:#cfceca;max-width:26ch;flex:none}
 .marquee{flex:none;display:block;width:100vw;overflow:hidden;white-space:nowrap}
 .marquee-inner{display:inline-block;font-family:var(--cubao);font-size:clamp(60px,10vw,150px);color:var(--paper);
-  line-height:1.3;padding:8px 0;animation:mq 18s linear infinite;will-change:transform;text-transform:uppercase}
+  line-height:1.3;padding:8px 0;animation:mq 18s linear infinite;will-change:transform;text-transform:uppercase!important}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .foot-row{display:flex;align-items:center;gap:14px;padding:6vh clamp(20px,5vw,72px) 0;flex-wrap:wrap}
 .foot-glyph{width:34px;height:34px;flex:none;filter:var(--glyph-inv,invert(1))}
