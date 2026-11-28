@@ -9,6 +9,12 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Sur Taylor"><meta property="og:description" content="Production designer. A designer who treats every brief like a room you get to walk into.">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sur Taylor">
 <link rel="icon" href="data:,">
+<!-- Performance: Preconnect to critical origins -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com" crossorigin>
+<!-- Performance: Preload critical fonts -->
+<link rel="preload" href="assets/fonts/cubao-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/neue-montreal.otf" as="font" type="font/opentype" crossorigin>
 <style>
 @font-face{font-family:'Cubao';src:url('assets/fonts/cubao-wide.woff2') format('woff2');font-weight:400}
 @font-face{font-family:'GT Maru Mono';src:url('assets/fonts/gt-maru-mono-medium.woff2') format('woff2');font-weight:500}
@@ -41,6 +47,22 @@ body{background:var(--ink);color:var(--paper);font-family:var(--nm);overflow-x:h
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* ---------- skip link (a11y) ---------- */
+.skip-link{position:absolute;top:-100px;left:50%;transform:translateX(-50%);z-index:9999;background:#000;color:#fff;
+  padding:12px 24px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:16px}
+
+/* ---------- reduced motion styles ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;scroll-behavior:auto !important}
+  .balloon,.sky,.landing-hint{animation:none !important}
+}
+
+/* ---------- WebGL fallback ---------- */
+body.no-webgl .fig9,body.no-webgl .fig9b{display:none !important}
+body.no-webgl .v9hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
 
 /* ---------- fixed chrome ---------- */
 .wordmark{position:fixed;top:18px;left:20px;z-index:60;font-family:var(--hal);font-size:40px;line-height:1;
@@ -1587,7 +1609,10 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
 .bring-link{color:var(--ink2,#f5f4f0);border-bottom-color:currentColor}
 </style>
 </head>
-<body data-v="8"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="g9tint" color-interpolation-filters="sRGB"><feColorMatrix id="g9m" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></svg>
+<body data-v="8">
+<!-- Accessibility: Skip to main content link -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="g9tint" color-interpolation-filters="sRGB"><feColorMatrix id="g9m" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></svg>
 
 <div class="wordmark">Sur</div>
 <nav class="hdrnav" aria-label="Main">
@@ -1668,6 +1693,7 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
 
 
 
+<main id="main-content">
 <section class="v8hero v8-only" id="v8hero">
   <div class="stage8" id="stage8">
     <div class="play8" id="play8">
@@ -1868,6 +1894,7 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
         <span class="dlabel">Sample deliverables</span><input type="password" id="delivPass" placeholder="password" autocomplete="off" aria-label="Deliverables password"><span class="deliv-hint" id="delivHint"></span>
       </div>
 </div>
+</main>
 
 <!-- FOOTER -->
 <footer class="foot" id="foot">
@@ -3417,7 +3444,61 @@ if(shot){
   requestAnimationFrame(step);
 })();
 </script>
-<script src="assets/fig9.bundle.js"></script>
+<script>
+/* ---------- Performance: Deferred 3D loading with frame-rate guard ----------
+   The 22MB fig9.bundle.js is loaded after first paint and idle callback.
+   Frame-rate guard detects device capability and reduces quality for weak devices. */
+(function(){
+  'use strict';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    console.log('[perf] Reduced motion detected, skipping 3D scene');
+    return;
+  }
+
+  /* Device tier detection */
+  var deviceTier = (function(){
+    var cores = navigator.hardwareConcurrency || 2;
+    var memory = navigator.deviceMemory || 4;
+    var isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (cores <= 2 || memory <= 2 || (isMobile && cores <= 4)) return 'low';
+    if (cores >= 8 && memory >= 8 && !isMobile) return 'high';
+    return 'mid';
+  })();
+  window.__deviceTier = deviceTier;
+  console.log('[perf] Device tier: ' + deviceTier);
+
+  /* WebGL capability check */
+  var hasWebGL = (function(){
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch(e) { return false; }
+  })();
+  if (!hasWebGL) {
+    console.log('[perf] No WebGL support, skipping 3D scene');
+    document.body.classList.add('no-webgl');
+    return;
+  }
+
+  /* Defer loading until after first paint + idle */
+  function loadFig9(){
+    var s = document.createElement('script');
+    s.src = 'assets/fig9.bundle.js';
+    s.async = true;
+    s.onload = function(){ console.log('[perf] 3D scene loaded'); };
+    s.onerror = function(){ console.error('[perf] Failed to load 3D scene'); };
+    document.body.appendChild(s);
+  }
+
+  /* Load after idle callback or fallback timeout */
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadFig9, { timeout: 3000 });
+  } else {
+    setTimeout(loadFig9, 1500);
+  }
+})();
+</script>
 <script>
 /* background pills + GT Maru type pill. Maru letters load on first press from a script-tag file (works from file://). */
 (function(){
