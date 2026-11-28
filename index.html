@@ -64,6 +64,18 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 body.no-webgl .fig9,body.no-webgl .fig9b{display:none !important}
 body.no-webgl .v9hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
 
+/* ---------- YouTube overlay ---------- */
+.yt-overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.yt-overlay.open{opacity:1;pointer-events:auto}
+.yt-overlay-inner{position:relative;width:min(90vw,1280px);aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;
+  transform:scale(.95);transition:transform .3s}
+.yt-overlay.open .yt-overlay-inner{transform:scale(1)}
+.yt-overlay iframe{width:100%;height:100%;border:none}
+.yt-overlay-close{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.yt-overlay-close:hover{background:rgba(255,255,255,.25)}
+
 /* ---------- fixed chrome ---------- */
 .wordmark{position:fixed;top:18px;left:20px;z-index:60;font-family:var(--hal);font-size:40px;line-height:1;
   color:#fff;mix-blend-mode:difference;pointer-events:none}
@@ -3589,12 +3601,43 @@ if(shot){
 })();
 </script>
 <script>
-/* Card video links: a card whose title is listed opens its YouTube video in a new tab. Add more as 'Title':'url'. */
-var CARD_LINKS = {'Living space as practice':'https://www.youtube.com/watch?v=s42iOSaqHis'};
+/* Card video links: opens YouTube in an overlay with autoplay. */
+var CARD_LINKS = {'Living space as practice':'s42iOSaqHis'};
 (function(){
-  function hit(e){var c=e.target.closest&&e.target.closest('.card[data-title]');if(!c)return null;var u=CARD_LINKS[c.dataset.title];return u?{c:c,u:u}:null}
-  document.addEventListener('click',function(e){var h=hit(e);if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.open(h.u,'_blank','noopener')},true);
-  document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var h=hit(e);if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();window.open(h.u,'_blank','noopener')},true);
+  var overlay, inner, savedScroll;
+  function create(){
+    overlay = document.createElement('div');
+    overlay.className = 'yt-overlay';
+    overlay.innerHTML = '<div class="yt-overlay-inner"><button class="yt-overlay-close" aria-label="Close video">&#10005;</button></div>';
+    inner = overlay.querySelector('.yt-overlay-inner');
+    document.body.appendChild(overlay);
+    overlay.querySelector('.yt-overlay-close').addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
+  }
+  function open(videoId){
+    if(!overlay) create();
+    savedScroll = window.scrollY;
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    inner.appendChild(iframe);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    var iframe = inner.querySelector('iframe');
+    if(iframe) iframe.remove();
+    window.scrollTo(0, savedScroll);
+  }
+  function hit(e){var c=e.target.closest&&(e.target.closest('.card[data-title]')||e.target.closest('.c8[data-title]'));if(!c)return null;var id=CARD_LINKS[c.dataset.title];return id?{c:c,id:id}:null}
+  document.addEventListener('click',function(e){var h=hit(e);if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(h.id)},true);
+  document.addEventListener('keydown',function(e){
+    if(overlay && overlay.classList.contains('open') && e.key==='Escape'){ close(); return; }
+    if(e.key!=='Enter'&&e.key!==' ')return;var h=hit(e);if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(h.id);
+  },true);
 })();
 </script>
 </body>
