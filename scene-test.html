@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VES - scene layer harness (Sur)</title>
+<!--
+  SCENE LAYER HARNESS (11:27 Cyrus: "Yes of course" to the durable-build structure)
+  Proves the content/scene split and the fallback chain on one of Cyrus's real
+  Blender exports, parked away from the approved heroes until he picks a spot.
+  Layers: live 3D (GLB, meshopt, 630 KB) -> pre-rendered still -> plain image.
+  QA flags: ?force=still  ?force=img  ?freeze=NN (render NN frames then stop)
+-->
+<style>
+  html,body{margin:0;background:#0c0c0d;color:#f5f4f0;font-family:Helvetica,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:12vh 24px}
+  .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  h1{font-size:clamp(28px,5vw,54px);letter-spacing:-.01em;margin:.4em 0 .3em;text-transform:uppercase}
+  .sub{color:rgba(255,255,255,.6);font-size:14px;max-width:52ch}
+  /* content layer = this DOM block; scene layer = the canvas, injected only when capable */
+  .scene-slot{position:relative;margin:8vh 0;aspect-ratio:16/10;border:1px dashed rgba(255,255,255,.25);border-radius:20px;overflow:hidden;background:#000}
+  .scene-slot img,.scene-slot canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+  .scene-tag{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);z-index:3}
+  .plx-demo{display:flex;gap:24px;align-items:flex-start;margin:6vh 0}
+  .plx{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kick">( scene layer harness - not a hero yet )</span>
+  <h1>Content layer, scene layer</h1>
+  <p class="sub">This text is the content layer: plain DOM, first paint, always works. The render below is the scene layer: live 3D on capable devices, the pre-rendered still where 3D is off, a plain image under that. Nothing above this line waits on the scene.</p>
+
+  <div class="scene-slot" id="sceneSlot">
+    <img id="still" src="assets/src/sur-taylor-black.png" alt="Sur Taylor inflated name render">
+    <span class="scene-tag" id="sceneTag">scene: still (default)</span>
+  </div>
+
+  <div class="plx-demo">
+    <div class="plx" data-parallax="0.06">parallax layer 0.06</div>
+    <div class="plx" data-parallax="0.14">parallax layer 0.14</div>
+    <div class="plx" data-parallax="0.24">parallax layer 0.24</div>
+  </div>
+
+  <p class="sub">Sources: assets/models/sur-taylor-web.glb (meshopt + webp, 630 KB, from the 13.5 MB original in assets/src/), still assets/src/sur-taylor-black.png. Render loop pauses off-screen and on hidden tabs; reduced motion gets the still.</p>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/":"./assets/vendor/addons/"}}
+</script>
+<script type="module">
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const force = params.get('force');
+const slot = document.getElementById('sceneSlot');
+const tag = document.getElementById('sceneTag');
+
+/* generic parallax driver (same code path as index.html) */
+if(!reduced && window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('[data-parallax]').forEach(function(el){
+    var sp = parseFloat(el.dataset.parallax) || 0.15;
+    gsap.fromTo(el, {y: sp*160}, {y: -sp*160, ease:'none',
+      scrollTrigger:{trigger:el, start:'top bottom', end:'bottom top', scrub:true}});
+  });
+}
+
+function capable(){
+  if(force === 'still' || force === 'img') return false;
+  if(reduced) return false;
+  if(navigator.connection && navigator.connection.saveData) return false;
+  try{
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  }catch(e){ return false; }
+}
+
+/* layer 2/3: still, or plain image if even that fails */
+const still = document.getElementById('still');
+still.addEventListener('error', function(){ tag.textContent = 'scene: plain image fallback (alt text)'; });
+if(force === 'img'){ tag.textContent = 'scene: plain image (forced)'; }
+
+if(force === 'still'){
+  tag.textContent = 'scene: still (forced)';
+}else if(capable()){
+  (async function(){
+    try{
+      const THREE = await import('three');
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+      const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+
+      const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(32, 16/10, 0.1, 100);
+      cam.position.set(0, 0, 6);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+      const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 4); scene.add(key);
+
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      const gltf = await loader.loadAsync('assets/models/sur-taylor-web.glb');
+      const root = gltf.scene;
+      const box = new THREE.Box3().setFromObject(root);
+      const size = box.getSize(new THREE.Vector3());
+      const ctr = box.getCenter(new THREE.Vector3());
+      root.position.sub(ctr);
+      cam.position.z = size.length() * 1.15;
+      scene.add(root);
+
+      slot.appendChild(renderer.domElement);
+      renderer.setSize(slot.clientWidth, slot.clientHeight);
+      still.style.display = 'none';
+      tag.textContent = 'scene: live 3d (meshopt glb)';
+
+      let running = true, frames = 0;
+      const freezeAt = parseInt(params.get('freeze') || '0', 10);
+      function frame(t){
+        if(!running) return;
+        root.rotation.y = t * 0.0004;
+        root.rotation.x = Math.sin(t * 0.0002) * 0.08;
+        renderer.render(scene, cam);
+        frames++;
+        if(freezeAt && frames >= freezeAt){ running = false; return; }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      /* pause off-screen / hidden tab (desk: no GPU drain) */
+      new IntersectionObserver(function(en){
+        const vis = en[0].isIntersecting;
+        if(vis && !running && !(freezeAt && frames >= freezeAt)){ running = true; requestAnimationFrame(frame); }
+        else if(!vis){ running = false; }
+      }).observe(slot);
+      document.addEventListener('visibilitychange', function(){
+        if(document.hidden){ running = false; }
+        else if(!running && !(freezeAt && frames >= freezeAt)){ running = true; requestAnimationFrame(frame); }
+      });
+      addEventListener('resize', function(){
+        renderer.setSize(slot.clientWidth, slot.clientHeight);
+        cam.aspect = slot.clientWidth / slot.clientHeight; cam.updateProjectionMatrix();
+      });
+    }catch(err){
+      tag.textContent = 'scene: still (3d failed: ' + (err && err.message ? err.message.slice(0,220) : 'unknown') + ')';
+    }
+  })();
+}else{
+  tag.textContent = 'scene: still (no webgl / reduced motion / save-data)';
+}
+</script>
+</body>
+</html>

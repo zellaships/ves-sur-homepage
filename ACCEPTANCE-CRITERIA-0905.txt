@@ -1,0 +1,18 @@
+ACCEPTANCE CRITERIA, round of 28 Nov 2026 (morning notes). Results marked after the build check.
+
+1. Object exit: Blender objects keep rising off the top of the viewport instead of vanishing at the old cut-off. Truck untouched: no decimation, texture shrink, deferred loading, glow or haze.
+2. Selected Work background is always pure black, pure white, or cream, chosen per hero colour (all 9). Nothing else in the section changes.
+3. Selected Work heading, card titles and body use only inks from the existing palettes and are legible (4.5:1 or better) on each background.
+4. Grey labels (NARRATIVE, production designer) are legible on every Selected Work background. Only that text changes.
+5. The small whisper line under the Voices heading is gone, with nothing in its place. Nothing else removed. Other placeholder text is listed, not removed.
+6. Voice CTA: no dashed pill. Solid pill in the section's own inks, mono/sans type from the active stack, new wording, same recording behaviour. The recording dot is the only pulsing element.
+7. Contact marquee text follows the selected colour and is legible on every colour.
+8. About copy matches Cyrus's reference image verbatim (headline, lead with italic serif second line, 4 paragraphs). His red circle is not copy and is not reproduced.
+9. Contact email is heytheresur@gmail.com everywhere (text and mailto links). No heyimsur address in the live page.
+10. About portrait slot shows Cyrus's supplied sepia photo, unfiltered, fitted to the frame only (cover), no placeholder text.
+11. "Bring Sur onto a project" link is legible on the About background.
+12. "Living space as practice" card opens https://www.youtube.com/watch?v=s42iOSaqHis in a new tab. Other Canva videos: only linked if they are public YouTube links or downloadable.
+13. Light Pink (bg #f8cde0, H1 #141822, H2 #9231bf, body #1b0f3a) is the 9th colour on Left/Right.
+14. Build opens from file://, no fetch(), zero new console errors at 390, 768, 1280 and 1920 wide.
+15. No flashing or pulsing added. Nothing moves through anything else.
+16. Zip excludes qa/, .git and _qa PNGs. Filename carries the VES tag. No existing Drive file overwritten.
