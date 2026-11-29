@@ -1069,8 +1069,9 @@ body:not([data-v="9"]) .fig9{display:none}
 .shot .w-item{animation:none!important}
 .shot .vn{animation:none!important}
 /* ---------- voice notes (v5 placeholders) ---------- */
-.voices{background:#F8CDE0;color:#141822;padding:9vh clamp(16px,6vw,80px) 10vh;position:relative;z-index:5;overflow:hidden}
-#voices::before{content:"";position:absolute;inset:-20% -10%;z-index:-1;pointer-events:none;background:url(assets/img/cowhide-fur.jpg) center/cover no-repeat;will-change:transform}
+.voices{background:transparent;color:#141822;padding:9vh clamp(16px,6vw,80px) 10vh;position:relative;z-index:5;overflow:hidden}
+#voices::before{content:"";position:absolute;top:-30%;left:-15%;right:-15%;bottom:-30%;z-index:0;pointer-events:none;background:url(assets/img/cowhide-fur.jpg) center/cover no-repeat;will-change:transform}
+#voices>*{position:relative;z-index:1}
 @media(max-width:900px){#voices::before{background-image:url(assets/img/cowhide-fur-mobile.jpg)}}
 .voices .vn-head{max-width:760px;margin:0 auto 4.5vh;background:rgba(244,236,228,.88);padding:clamp(20px,3vw,36px) clamp(24px,4vw,48px);border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
 .voices h2{font-size:clamp(22px,2.6vw,36px);letter-spacing:.01em;text-transform:uppercase;margin:0;color:#141822}
