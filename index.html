@@ -170,9 +170,7 @@ body.no-webgl .v9hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#
 .panel{position:relative;z-index:5;background:var(--paper);color:var(--ink);border-radius:36px 36px 0 0;
   min-height:100svh;padding:clamp(48px,8vw,110px) clamp(20px,5vw,72px) 120px;display:flex;flex-direction:column;justify-content:space-between}
 .statement{font-family:var(--cubao);font-size:clamp(56px,10.6vw,172px);line-height:.94;letter-spacing:-.01em;max-width:14ch}
-.statement .ch{display:inline-block;transition:font-family .18s, transform .18s}
-.statement .ch{text-align:center;vertical-align:top}
-.statement .ch.flip{font-family:var(--hal);font-size:1em;line-height:inherit;transform:translateY(-.08em) rotate(-4deg)}
+.statement .ch{display:inline-block;text-align:center;vertical-align:top}
 body[data-lk] .statement{text-transform:uppercase}
 body[data-lk] #aboutHead{text-transform:lowercase}
 .badge{display:inline-block;vertical-align:-4%;width:.74em;height:.74em;margin:0 .08em}
@@ -969,14 +967,11 @@ body[data-v="2"] .dock-bar .dbtn.ghost{background:#1a1a1b;color:var(--paper);box
 .v8hero .statement,.v9hero .statement,.v10hero .statement{max-width:12ch;font-size:clamp(56px,10.2vw,164px);margin:0}
 .v8hero .sub,.v9hero .sub,.v10hero .sub{margin-top:5vh;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#4a4945;max-width:40ch}
 .v8hero .scrollcue,.v9hero .scrollcue,.v10hero .scrollcue{margin-top:7vh;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
-.v8hero .statement .ch{display:inline-block;transform-origin:50% 50%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;transition:font-family .18s}
+.v8hero .statement .ch{display:inline-block;transform-origin:50% 50%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform}
 .v8hero .statement .ch:active{cursor:grabbing}
-.v9hero .statement .ch,.v10hero .statement .ch{display:inline-block;transition:font-family .18s}
-.v9hero .statement .ch.flip,.v10hero .statement .ch.flip{transform:none;font-size:1em;line-height:inherit}
-.v9hero .statement .ch,.v10hero .statement .ch{text-align:center;vertical-align:top}
+.v9hero .statement .ch,.v10hero .statement .ch{display:inline-block;text-align:center;vertical-align:top}
 .v9hero .statement .ch .chi,.v10hero .statement .ch .chi{white-space:nowrap}
-.v8hero .statement .ch .chi,.v9hero .statement .ch .chi,.v10hero .statement .ch .chi{display:inline-block;transition:transform .18s}
-.v9hero .statement .ch.flip .chi,.v10hero .statement .ch.flip .chi{transform:translateY(-.08em) rotate(-4deg)}
+.v8hero .statement .ch .chi,.v9hero .statement .ch .chi,.v10hero .statement .ch .chi{display:inline-block}
 .v8hero,.v9hero,.v10hero{background:#000;color:#f5f4f0}
 .v8hero .sub,.v9hero .sub,.v10hero .sub{color:rgba(255,255,255,.72)}
 .v8hero .scrollcue,.v9hero .scrollcue,.v10hero .scrollcue{color:rgba(255,255,255,.5)}
@@ -1701,7 +1696,7 @@ body[data-bg="f9"] .statement{color:var(--h1)!important}
 body[data-bg="f9"] :is(h2,h3,h4,.work-head *):not(.statement){color:var(--h2)!important}
 body[data-bg="f9"] :is(p,.sub,.scrollcue,.prow span,.split p){color:var(--bd)!important}
 /* up/down typeface lockups (set via body[data-lk]) */
-body[data-lk] .statement,body[data-lk] .statement .ch:not(.flip),body[data-lk] .marquee-inner{font-family:var(--lk1)!important;font-stretch:var(--lk1s,100%);font-weight:var(--lk1w,400)}
+body[data-lk] .statement,body[data-lk] .statement .ch,body[data-lk] .marquee-inner{font-family:var(--lk1)!important;font-stretch:var(--lk1s,100%);font-weight:var(--lk1w,400)}
 body[data-lk] :is(.work-head h2,.contact h2,#aboutHead,.vn-h h2,.card h3,.split h3,.split h4,.pform h3,.kit-t,.fr-title,.stage .vbar h3,.card h4,.about-text h3,.hdrnav a,.pillbtn,.fpill,.dbtn,.typepills button,.send,.sidenav nav a,.bring-link,.arrowlink,.notesbtn){font-family:var(--lk2)!important;font-weight:var(--lk2w,400)!important}
 body[data-lk] :is(.sub,.split p,.vn-kicker,.vn-note,.kit-d,.kit-note,.card .role,.pform .done-msg,.about-text p,.about-lead){font-family:var(--lkb)!important;font-style:normal!important;font-weight:var(--lkbw,400)}
 body[data-lk] :is(.work-head h2,.contact h2,.voices h2,.about-text h3,.split h3,.split h4,.pform h3,.kit-t,.fr-title,.stage .vbar h3,.card h3,.card h4,.hdrnav a,.pillbtn,.fpill,.dbtn,.typepills button,.send,.sidenav nav a,.bring-link,.arrowlink,.notesbtn){text-transform:uppercase!important}
@@ -1900,7 +1895,7 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
 <section class="v8hero v8-only" id="v8hero">
   <div class="stage8" id="stage8">
     <div class="play8" id="play8">
-      <h2 class="statement" id="statement-line-8" data-noflip>Sur is a world builder</h2>
+      <h2 class="statement" id="statement-line-8" >Sur is a world builder</h2>
       <div class="c8" data-cat="experiential" data-title="Living space as practice" data-rot="-7" style="left:-4%;top:2%;--cw:24%"><img src="assets/img/living-space.webp" alt="Living space as practice"><span class="t">Living space as practice</span></div>
       <div class="c8" data-cat="narrative" data-title="Detangled" data-rot="6" style="left:78%;top:1%;--cw:25%"><img src="assets/img/detangled.jpg" alt="Detangled"><span class="t">Detangled</span></div>
       <div class="c8" data-cat="narrative" data-title="MiCurl Stories" data-rot="5" style="left:-3%;top:57%;--cw:23.5%"><img src="assets/img/micurl.jpg" alt="MiCurl Stories"><span class="t">MiCurl Stories</span></div>
@@ -2248,7 +2243,7 @@ if(shot){ document.documentElement.classList.add('shot'); }
 
 /* ---------- version switch ---------- */
 var body = document.body;
-var vlabels={8:'V8 - pull + jiggle the letters; scroll and the cards land here',9:'V9 - just the line; hover flips the type',10:'V10 - traditional: hover-swap type, grid below'};
+var vlabels={8:'V8 - pull + jiggle the letters; scroll and the cards land here',9:'V9 - just the line with glyph scatter',10:'V10 - traditional layout, grid below'};
 
 var vpills = Array.prototype.slice.call(document.querySelectorAll('.vswitch button'));
 function setV(n, updateHash){
@@ -2264,10 +2259,9 @@ var initV = /#v(\d+)/.exec(location.hash) || /[?&]v=(\d+)/.exec(location.search)
 if(initV && document.querySelector('.vswitch button[data-v="'+initV[1]+'"]')){ body.dataset.v=initV[1]; vpills.forEach(function(b){ b.classList.toggle('on', b.dataset.v===initV[1]); }); var vl0=document.getElementById('vlabel'); if(vl0){ vl0.textContent=vlabels[initV[1]]||''; } }
 var vlI=document.getElementById('vlabel'); if(vlI && !vlI.textContent){ vlI.textContent=vlabels[body.dataset.v]||''; }
 
-/* ---------- statement: per-letter hover flip + inline badges ---------- */
+/* ---------- statement: per-letter wrap + inline badges ---------- */
 function buildStatement(line){
   if(!line) return;
-  var noflip=line.hasAttribute('data-noflip');
   var words = line.textContent.split(' ');
   line.innerHTML = words.map(function(w,wi){
     var out = w.split('').map(function(c){ return '<span class="ch">'+c+'</span>'; }).join('');
@@ -2276,15 +2270,7 @@ function buildStatement(line){
     if(wi===4) out += '<span class="badge" aria-hidden="true"><img src="assets/glyphs/glyph-A1-star-solid.svg" alt=""></span>';
     return '<span style="white-space:nowrap">'+out+'</span>';
   }).join(' ');
-  if(!noflip){ line.querySelectorAll('.ch').forEach(function(ch){
-    ch.addEventListener('pointerenter', function(){
-      if(!ch.dataset.lock && !ch.classList.contains('flip')){ var r=ch.getBoundingClientRect(); if(r.width>0){ ch.style.width=r.width+'px'; ch.style.height=r.height+'px'; ch.dataset.lock='1'; } }
-      ch.classList.add('flip');
-      setTimeout(function(){ ch.classList.remove('flip'); }, 900);
-    });
-  }); }
 }
-window.addEventListener('resize',function(){ document.querySelectorAll('.ch[data-lock]').forEach(function(c){ c.style.width=c.style.height=''; delete c.dataset.lock; }); });
 buildStatement(document.getElementById('statement-line'));
 buildStatement(document.getElementById('statement-line-2'));
 buildStatement(document.getElementById('statement-line-3'));
@@ -2443,7 +2429,7 @@ buildStatement(document.getElementById('statement-line-4'));
 
 /* ---------- v8: pinned scroll-scrub arrival (V7 physics once everything has landed) ---------- */
 (function(){
-  /* wrap all three statements in .ch/.chi (v9/v10 hover flip needs it) */
+  /* wrap all three statements in .ch/.chi for letter-level effects */
   ['statement-line-8','statement-line-9','statement-line-10'].forEach(function(id){
     var line=document.getElementById(id);
     if(!line){ return; }
