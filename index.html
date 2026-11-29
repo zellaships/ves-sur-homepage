@@ -1074,10 +1074,12 @@ body:not([data-v="9"]) .fig9{display:none}
 .shot .w-item{animation:none!important}
 .shot .vn{animation:none!important}
 /* ---------- voice notes (v5 placeholders) ---------- */
-.voices{background:#fff;color:#000;padding:9vh clamp(16px,6vw,80px) 10vh;position:relative;z-index:5}
-.voices .vn-head{max-width:760px;margin:0 auto 4.5vh}
-.voices h2{font-size:clamp(22px,2.6vw,36px);letter-spacing:.01em;text-transform:uppercase;margin:0}
-.voices .vn-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:12px 0 0}
+.voices{background:#F8CDE0;color:#141822;padding:9vh clamp(16px,6vw,80px) 10vh;position:relative;z-index:5}
+#voices::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/img/cowhide-fur.jpg) center/cover no-repeat}
+@media(max-width:900px){#voices::before{background-image:url(assets/img/cowhide-fur-mobile.jpg)}}
+.voices .vn-head{max-width:760px;margin:0 auto 4.5vh;background:rgba(244,236,228,.88);padding:clamp(20px,3vw,36px) clamp(24px,4vw,48px);border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.voices h2{font-size:clamp(22px,2.6vw,36px);letter-spacing:.01em;text-transform:uppercase;margin:0;color:#141822}
+.voices .vn-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,24,34,.55);margin:12px 0 0}
 .vn-stack{display:flex;flex-direction:column;gap:20px;max-width:760px;margin:0 auto}
 /* image-based voice cards */
 .vn-img-cards{display:contents}
@@ -1089,9 +1091,9 @@ body:not([data-v="9"]) .fig9{display:none}
 #voices[data-layout="scatter"] .vn-img:nth-child(2){grid-column:3;grid-row:1;justify-self:start;align-self:end}
 #voices[data-layout="scatter"] .vn-img:nth-child(3){grid-column:1;grid-row:3;justify-self:center}
 #voices[data-layout="scatter"] .vn-img:nth-child(4){grid-column:3;grid-row:3;justify-self:start;align-self:start}
-.vn{display:flex;align-items:center;gap:16px;background:#1a1a1a;border:1px solid rgba(255,255,255,.12);
-  border-radius:22px;padding:16px 20px;cursor:pointer;transition:background .3s,border-color .3s,transform .45s cubic-bezier(.22,1.05,.3,1)}
-.vn:hover{border-color:rgba(255,255,255,.42);transform:translateY(-2px)}
+.vn{display:flex;align-items:center;gap:16px;background:rgba(244,236,228,.92);border:1px solid rgba(20,24,34,.12);
+  border-radius:22px;padding:16px 20px;cursor:pointer;transition:background .3s,border-color .3s,transform .45s cubic-bezier(.22,1.05,.3,1);box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.vn:hover{border-color:rgba(20,24,34,.28);transform:translateY(-2px)}
 .vn-layouts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;row-gap:8px;margin:0 auto 36px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
 .vn-layouts button{background:none;border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.7);border-radius:99px;padding:8px 18px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.4,.4,1),background .25s,border-color .25s}
 .vn-layouts button:hover{transform:translateY(-2px);border-color:#fff}
@@ -1123,16 +1125,16 @@ body:not([data-v="9"]) .fig9{display:none}
 #voices[data-layout="scatter"] .vn-head{grid-column:2;grid-row:1;margin:0;text-align:center;max-width:520px}
 #voices[data-layout="scatter"] .vn-head h2{font-size:clamp(28px,3.9vw,56px)}
 #voices[data-layout="scatter"] #vnStack{display:contents}
-#voices[data-layout="scatter"] .vn{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;width:min(100%,280px);min-height:160px;padding:20px 22px;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);border-radius:18px;transition:background .3s,border-color .3s,transform .55s cubic-bezier(.22,1.25,.32,1)}
+#voices[data-layout="scatter"] .vn{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;width:min(100%,280px);min-height:160px;padding:20px 22px;background:rgba(244,236,228,.92);border:1px solid rgba(20,24,34,.12);border-radius:18px;transition:background .3s,border-color .3s,transform .55s cubic-bezier(.22,1.25,.32,1);box-shadow:0 4px 24px rgba(0,0,0,.08)}
 #voices[data-layout="scatter"] .vn .vn-wave{width:100%;flex:none;height:28px}
 #voices[data-layout="scatter"] .vn .vn-meta{margin-top:auto;padding-top:8px;width:100%}
-#voices[data-layout="scatter"] .vn .vn-meta b{font-size:15px;font-weight:600}
-#voices[data-layout="scatter"] .vn .vn-meta span{font-size:11px;color:rgba(255,255,255,.5)}
+#voices[data-layout="scatter"] .vn .vn-meta b{font-size:15px;font-weight:600;color:#141822}
+#voices[data-layout="scatter"] .vn .vn-meta span{font-size:11px;color:rgba(20,24,34,.55)}
 #voices[data-layout="scatter"] .vn:nth-child(1){grid-column:1;grid-row:1;justify-self:end;align-self:start;transform:rotate(-1.8deg) translateY(-1vh)}
 #voices[data-layout="scatter"] .vn:nth-child(2){grid-column:3;grid-row:1;justify-self:start;align-self:end;transform:rotate(1.2deg) translateY(2.5vh)}
 #voices[data-layout="scatter"] .vn:nth-child(3){grid-column:1;grid-row:3;justify-self:center;transform:rotate(1.4deg) translate(1.5vw,1.5vh)}
 #voices[data-layout="scatter"] .vn:nth-child(4){grid-column:3;grid-row:3;justify-self:start;align-self:start;transform:rotate(-1.3deg) translate(-1vw,-1.5vh)}
-#voices[data-layout="scatter"] .vn:hover{border-color:rgba(255,255,255,.5)}
+#voices[data-layout="scatter"] .vn:hover{border-color:rgba(20,24,34,.35)}
 #voices[data-layout="scatter"] .vn:nth-child(1):hover{transform:rotate(-1.1deg) translateY(calc(-1vh - 5px))}
 #voices[data-layout="scatter"] .vn:nth-child(2):hover{transform:rotate(.3deg) translateY(calc(2.5vh - 5px))}
 #voices[data-layout="scatter"] .vn:nth-child(3):hover{transform:rotate(.5deg) translate(1.5vw,calc(1.5vh - 5px))}
