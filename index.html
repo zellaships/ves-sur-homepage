@@ -4026,12 +4026,15 @@ var BAN={hvOggThinIt:1,hvSlabThin:1,hvSansDisp2:1,hvKyotoThin:1,hvSharpLight:1,h
 var BIG={hvHalimun:1,hvFrauenScript:1,hvSalterIt:1,hvSimulaIt:1};
 var COL=['#ff3d00','#ff1493','#00a844','#f2b800','#2f2bff','#d4001a','#00a3b8','#ff7a00','#7b1aa3','#57a2f3'];
 var last=-1;
+var loaded={};
 function bgHue(el){while(el&&el!==document){var c=getComputedStyle(el).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.08)return null;var h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return (h*60+360)%360}el=el.parentElement}return null}
 function pick(el){var i,t=0;do{i=Math.floor(Math.random()*S.length);t++}while((i===last||BAN[S[i][0]])&&t<30);last=i;var f=S[i].slice();
  var bh=bgHue(el),hh,n=0;do{hh=Math.floor(Math.random()*360);n++}while(bh!==null&&Math.min(Math.abs(hh-bh),360-Math.abs(hh-bh))<28&&n<40);
  var c=Math.random()<.75?'hsl('+hh+','+(80+Math.random()*20)+'%,'+(38+Math.random()*20)+'%)':COL[Math.floor(Math.random()*COL.length)];
  if(Math.random()<.08){var X=['Georgia','Times New Roman','Palatino','Impact','Optima','Futura'];f=[X[Math.floor(Math.random()*X.length)],700,Math.random()<.5?'italic':'normal',1]}
  else if(f[0]==='hvWalsheim')f=[f[0],500+Math.floor(Math.random()*5)*100,f[2],f[3]];
+ // lazy-load font on first use
+ if(f[0].indexOf('hv')===0&&!loaded[f[0]]){loaded[f[0]]=1;document.fonts.load('1em "'+f[0]+'"')}
  return {f:f,c:c}}
 function flash(s){
  if(s._busy)return;s._busy=true;
@@ -4064,8 +4067,7 @@ function init(){
 }
 // touch: flash letters under a dragging finger
 document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')return;var el=document.elementFromPoint(e.clientX,e.clientY);el=el&&el.closest&&el.closest('h2.hv .ch,h2.hv .hv-ch');if(el&&el._c)flash(el)});
-// preload fonts after idle
-if('requestIdleCallback' in window){requestIdleCallback(function(){S.forEach(function(f){if(f[0]!=='Georgia')document.fonts.load('1em "'+f[0]+'"')})},{timeout:4000})}
+// fonts lazy-load on first hover (see pick function)
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,50)});else setTimeout(init,50);
 })();
 </script>
