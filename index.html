@@ -1777,6 +1777,53 @@ body[data-v="8"] .v4grid .card .meta,body[data-v="8"] .v4grid .card .role,body[d
 .about-text .bring-link{font-size:clamp(12px,1.1vw,14px);margin-top:2em}
 /* Bring Sur link: readable ink instead of near-white */
 .bring-link{color:var(--ink2,#f5f4f0);border-bottom-color:currentColor}
+/* ---------- H2 hover effect: fonts ---------- */
+@font-face{font-family:hvCubao;src:url(assets/hover-fonts/cubao-wide.woff2)}
+@font-face{font-family:hvHalimun;src:url(assets/hover-fonts/halimun.ttf)}
+@font-face{font-family:hvMaru;src:url(assets/hover-fonts/gt-maru-medium.woff2)}
+@font-face{font-family:hvMaruMono;src:url(assets/hover-fonts/gt-maru-mono-medium.woff2)}
+@font-face{font-family:hvMegaMini;src:url(assets/hover-fonts/gt-maru-mega-mini.woff2)}
+@font-face{font-family:hvWalsheim;src:url(assets/hover-fonts/gt-walsheim-vf.woff2);font-weight:100 900}
+@font-face{font-family:hvSharpBlack;src:url(assets/hover-fonts/sharp-grotesk-black-25.woff2)}
+@font-face{font-family:hvSharpMed;src:url(assets/hover-fonts/sharp-grotesk-medium-20.woff2)}
+@font-face{font-family:hvSharpLight;src:url(assets/hover-fonts/sharp-grotesk-light-20.woff2)}
+@font-face{font-family:hvAmerica;src:url(assets/hover-fonts/gt-america-standard-regular.woff2)}
+@font-face{font-family:hvSoehne;src:url(assets/hover-fonts/soehne-mono-buch.woff2)}
+@font-face{font-family:hvNM;src:url(assets/hover-fonts/neue-montreal-bold.otf);font-weight:700}
+@font-face{font-family:hvKyotoXB;src:url(assets/hover-fonts/PPKyoto-Extrabold.otf)}
+@font-face{font-family:hvKyotoXBI;src:url(assets/hover-fonts/PPKyoto-ExtraboldItalic.otf)}
+@font-face{font-family:hvKyotoThin;src:url(assets/hover-fonts/PPKyoto-Thin.otf)}
+@font-face{font-family:hvKyotoMI;src:url(assets/hover-fonts/PPKyoto-MediumItalic.otf)}
+@font-face{font-family:hvMaruLight;src:url(assets/hover-fonts/gt-maru-light.woff2)}
+@font-face{font-family:hvMaruMonoR;src:url(assets/hover-fonts/gt-maru-mono-regular.woff2)}
+@font-face{font-family:hvAmericaMono;src:url(assets/hover-fonts/gt-america-mono-medium.woff2)}
+@font-face{font-family:hvFrauenScript;src:url(assets/hover-fonts/Frauen-Script.otf)}
+@font-face{font-family:hvFrauenRoman;src:url(assets/hover-fonts/Frauen-Roman.otf)}
+@font-face{font-family:hvSalterIt;src:url(assets/hover-fonts/Salter-Italic.otf)}
+@font-face{font-family:hvSalterRo;src:url(assets/hover-fonts/Salter-Roman.otf)}
+@font-face{font-family:hvSimulaIt;src:url(assets/hover-fonts/Simula-Italic.otf)}
+@font-face{font-family:hvSimulaBk;src:url(assets/hover-fonts/Simula-Book.otf)}
+@font-face{font-family:hvDoyleBlack;src:url(assets/hover-fonts/Doyle-Black.otf)}
+@font-face{font-family:hvDoyleBI;src:url(assets/hover-fonts/Doyle-BoldItalic.otf)}
+@font-face{font-family:hvOggBold;src:url(assets/hover-fonts/Ogg-Bold.otf)}
+@font-face{font-family:hvOggThinIt;src:url(assets/hover-fonts/Ogg-ThinItalic.otf)}
+@font-face{font-family:hvOggIt;src:url(assets/hover-fonts/Ogg-Italic.otf)}
+@font-face{font-family:hvSlabXB;src:url(assets/hover-fonts/SharpSlab-ExtraBold.otf)}
+@font-face{font-family:hvSlabThin;src:url(assets/hover-fonts/SharpSlab-Thin.otf)}
+@font-face{font-family:hvSlabBI;src:url(assets/hover-fonts/SharpSlab-BoldItalic.otf)}
+@font-face{font-family:hvSansXB;src:url(assets/hover-fonts/SharpSans-ExtraBold.otf)}
+@font-face{font-family:hvSansDisp1;src:url(assets/hover-fonts/SharpSansDisplayNo.1-Black.otf)}
+@font-face{font-family:hvSansDisp2;src:url(assets/hover-fonts/SharpSansDisplayNo.2-Hairline.otf)}
+@font-face{font-family:hvSansCondXB;src:url(assets/hover-fonts/SharpSansCondensed-ExtraBold.otf)}
+@font-face{font-family:hvPostBlack;src:url(assets/hover-fonts/PostGrotesk-Black.otf)}
+@font-face{font-family:hvPostLI;src:url(assets/hover-fonts/PostGrotesk-LightItalic.otf)}
+@font-face{font-family:hvBeatriceXBI;src:url(assets/hover-fonts/BeatriceHeadline-ExtraBoldItalic.otf)}
+@font-face{font-family:hvCentraBlack;src:url(assets/hover-fonts/CentraNo.2-Black.otf)}
+/* ---------- H2 hover effect: CSS ---------- */
+.hv-ch{display:inline-block;position:relative;vertical-align:top;cursor:default}
+.hv-y{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;visibility:hidden;z-index:30}
+.hv-y i{display:block;font-style:normal;line-height:1;white-space:nowrap;transform-origin:50% 55%;will-change:transform}
+.hv-w{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body data-v="8">
@@ -3930,6 +3977,74 @@ var CARD_LINKS = {'Living space as practice':'s42iOSaqHis'};
     if(overlay && overlay.classList.contains('open') && e.key==='Escape'){ close(); return; }
     if(e.key!=='Enter'&&e.key!==' ')return;var h=hit(e);if(!h)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open(h.id);
   },true);
+})();
+</script>
+<script>
+/* ---------- H2 hover effect: v6 letter flash on every H2 ---------- */
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+var S=[
+ ['hvHalimun',400,'normal',1.15],['hvMaru',400,'normal',1],['hvSharpBlack',400,'normal',1],
+ ['Georgia',400,'italic',1.05],['hvWalsheim',800,'normal',1],['hvMegaMini',400,'normal',.95],
+ ['hvNM',700,'normal',1],['hvSharpLight',400,'normal',1.05],['hvAmerica',400,'normal',1],
+ ['hvSoehne',400,'normal',1],['hvSharpMed',400,'normal',1],['hvMaruMono',400,'normal',1],
+ ['Georgia',700,'normal',1],['hvHalimun',400,'normal',1.2],
+ ['hvKyotoXB',400,'normal',1],['hvKyotoXBI',400,'normal',1],['hvKyotoThin',400,'normal',1.05],['hvKyotoMI',400,'normal',1],
+ ['hvMaruLight',400,'normal',1],['hvMaruMonoR',400,'normal',1],['hvAmericaMono',400,'normal',1],
+ ['hvFrauenScript',400,'normal',1.2],['hvFrauenRoman',400,'normal',1],
+ ['hvSalterIt',400,'normal',1.1],['hvSalterRo',400,'normal',1],
+ ['hvSimulaIt',400,'normal',1.05],['hvSimulaBk',400,'normal',1],
+ ['hvDoyleBlack',400,'normal',1],['hvDoyleBI',400,'normal',1],
+ ['hvOggBold',400,'normal',1],['hvOggThinIt',400,'normal',1.1],['hvOggIt',400,'normal',1],
+ ['hvSlabXB',400,'normal',1],['hvSlabThin',400,'normal',1],['hvSlabBI',400,'normal',1],
+ ['hvSansXB',400,'normal',1],['hvSansDisp1',400,'normal',1],['hvSansDisp2',400,'normal',1.05],
+ ['hvSansCondXB',400,'normal',1],['hvPostBlack',400,'normal',1],['hvPostLI',400,'normal',1.05],
+ ['hvBeatriceXBI',400,'normal',1],['hvCentraBlack',400,'normal',1]];
+var BAN={hvOggThinIt:1,hvSlabThin:1,hvSansDisp2:1,hvKyotoThin:1,hvSharpLight:1,hvPostLI:1,hvMaruLight:1};
+var BIG={hvHalimun:1,hvFrauenScript:1,hvSalterIt:1,hvSimulaIt:1};
+var COL=['#ff3d00','#ff1493','#00a844','#f2b800','#2f2bff','#d4001a','#00a3b8','#ff7a00','#7b1aa3','#57a2f3'];
+var last=-1;
+function bgHue(el){while(el&&el!==document){var c=getComputedStyle(el).backgroundColor,m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){var r=m[0]/255,g=m[1]/255,b=m[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.08)return null;var h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return (h*60+360)%360}el=el.parentElement}return null}
+function pick(el){var i,t=0;do{i=Math.floor(Math.random()*S.length);t++}while((i===last||BAN[S[i][0]])&&t<30);last=i;var f=S[i].slice();
+ var bh=bgHue(el),hh,n=0;do{hh=Math.floor(Math.random()*360);n++}while(bh!==null&&Math.min(Math.abs(hh-bh),360-Math.abs(hh-bh))<28&&n<40);
+ var c=Math.random()<.75?'hsl('+hh+','+(80+Math.random()*20)+'%,'+(38+Math.random()*20)+'%)':COL[Math.floor(Math.random()*COL.length)];
+ if(Math.random()<.08){var X=['Georgia','Times New Roman','Palatino','Impact','Optima','Futura'];f=[X[Math.floor(Math.random()*X.length)],700,Math.random()<.5?'italic':'normal',1]}
+ else if(f[0]==='hvWalsheim')f=[f[0],500+Math.floor(Math.random()*5)*100,f[2],f[3]];
+ return {f:f,c:c}}
+function flash(s){
+ if(s._busy)return;s._busy=true;
+ var host=s.querySelector('.chi')||s.firstChild;
+ var rect=s.getBoundingClientRect();if(!rect.width){s._busy=false;return}
+ var y=document.createElement('span');y.className='hv-y';var i=document.createElement('i');i.textContent=s._c;y.appendChild(i);s.appendChild(y);
+ var p=pick(s),f=p.f;
+ i.style.fontFamily="'"+f[0]+"',serif";i.style.fontWeight=f[1];i.style.fontStyle=f[2];i.style.color=p.c;i.style.fontSize=f[3]+'em';
+ var big=!!BIG[f[0]],r=i.getBoundingClientRect(),tilt=(Math.random()*2-1)*(big?12:8);
+ var k=big?(1.45+Math.random()*.65):(0.95+Math.random()*.4);
+ var W=rect.width,H=rect.height;
+ var fit=Math.min(k,(big?2.7:1.5)*W/Math.max(r.width,1),(big?2.2:1.25)*H/Math.max(r.height,1));
+ y.style.visibility='visible';host.style.visibility='hidden';
+ var tr=function(m,rot){return 'scale('+(fit*m)+') rotate('+rot+'deg)'};
+ var a=i.animate([{transform:tr(.3,-20),easing:'cubic-bezier(.2,1.7,.4,1)'},{transform:tr(1.12,tilt*1.2),offset:.2,easing:'ease-out'},{transform:tr(1,tilt),offset:.32},{transform:tr(1,tilt),offset:1}],{duration:520});
+ a.onfinish=function(){y.remove();host.style.visibility='';s._busy=false};
+}
+function arm(s){s.addEventListener('pointerenter',function(){flash(s)})}
+function init(){
+ // statements (hero h2s): reuse the existing .ch letter boxes
+ document.querySelectorAll('h2.statement').forEach(function(h){h.classList.add('hv');
+  h.querySelectorAll('.ch').forEach(function(ch){var t=(ch.querySelector('.chi')||ch).textContent;ch._c=t;ch.style.position=ch.style.position||'relative';arm(ch)})});
+ // other h2s: wrap each letter
+ document.querySelectorAll('h2:not(.statement)').forEach(function(h){
+  if(h.querySelector('.hv-ch'))return;
+  var txt=h.textContent;if(!txt.trim())return;h.setAttribute('aria-label',txt);h.classList.add('hv');h.textContent='';
+  txt.split(/(\s+)/).forEach(function(w){if(/^\s+$/.test(w)||!w){h.appendChild(document.createTextNode(' '));return}
+   var ww=document.createElement('span');ww.className='hv-w';ww.setAttribute('aria-hidden','true');
+   w.split('').forEach(function(c){var s=document.createElement('span');s.className='hv-ch';var ci=document.createElement('span');ci.className='chi';ci.textContent=c;s.appendChild(ci);s._c=c;ww.appendChild(s);arm(s)});h.appendChild(ww)})});
+}
+// touch: flash letters under a dragging finger
+document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')return;var el=document.elementFromPoint(e.clientX,e.clientY);el=el&&el.closest&&el.closest('h2.hv .ch,h2.hv .hv-ch');if(el&&el._c)flash(el)});
+// preload fonts after idle
+if('requestIdleCallback' in window){requestIdleCallback(function(){S.forEach(function(f){if(f[0]!=='Georgia')document.fonts.load('1em "'+f[0]+'"')})},{timeout:4000})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,50)});else setTimeout(init,50);
 })();
 </script>
 </body>
